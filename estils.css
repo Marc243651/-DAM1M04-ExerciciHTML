@@ -1,30 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
 :root {
-    --color-fons: #090a10;
-    --color-superficie: #151722;
-    --color-text: #f7f4ee;
+    --color-bg: #090a10;
+    --color-surface: #151722;
+    --color-primary: #ff2a5f;
+    --color-secondary: #00e5ff;
     --color-accent: #ecb866;
     --color-accent-2: #8c5cff;
-    --color-linia: rgba(255, 255, 255, 0.12);
+    --color-text: #f7f4ee;
+    --color-text-muted: #9e9ea7;
+    --color-line: rgba(255, 255, 255, 0.12);
+    --color-sold-out: #ff4d4d;
+    --color-valid: #2ecc71;
+    --font-main: 'Montserrat', sans-serif;
+    --radius-md: 12px;
+    --transition-fast: 0.3s ease;
 }
 
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
     min-width: 320px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     overflow-x: hidden;
-    background: var(--color-fons);
+    background-color: var(--color-bg);
     color: var(--color-text);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-main);
+    line-height: 1.6;
 }
 
 .lloc-capcalera {
     position: sticky;
     top: 0;
     z-index: 100;
-    border-bottom: 1px solid var(--color-linia);
+    border-bottom: 1px solid var(--color-line);
     background: rgba(9, 10, 16, 0.94);
     backdrop-filter: blur(12px);
 }
@@ -78,7 +93,7 @@ body {
     height: 44px;
     padding: 11px 9px;
     cursor: pointer;
-    border: 1px solid var(--color-linia);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
 }
 
@@ -145,12 +160,185 @@ body {
     outline-offset: 3px;
 }
 
+/* TASCA 6: PÀGINA PRINCIPAL */
 .hero img {
     width: 300px;
     max-width: 100%;
     height: auto;
     display: block;
     margin: 20px auto;
+}
+
+/* TASCA 7: PÀGINA DE MÚSICA */
+.musica-container {
+    width: min(1200px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+.musica-container h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.musica-container .subtitulo {
+    text-align: center;
+    color: var(--color-text-muted);
+    margin-bottom: 30px;
+}
+
+.tabs-discografia {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.tabs-discografia input[type="radio"] {
+    display: none;
+}
+
+.tab-label {
+    padding: 10px 28px;
+    background-color: #27272a;
+    color: #f4f4f5;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-bottom: 30px;
+}
+
+.tab-label:hover {
+    background-color: #3f3f46;
+}
+
+#tab-albums:checked + label[for="tab-albums"],
+#tab-senzills:checked + label[for="tab-senzills"] {
+    background-color: #1DB954;
+    color: #000;
+}
+
+.tab-content {
+    display: none;
+    width: 100%;
+    animation: fadeInTab 0.4s ease;
+}
+
+#tab-albums:checked ~ #content-albums,
+#tab-senzills:checked ~ #content-senzills {
+    display: block;
+}
+
+@keyframes fadeInTab {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.discografia-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.album-card {
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background-color: #18181b;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.album-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4);
+}
+
+.portada-wrapper {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+}
+
+.portada-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.album-card:hover .portada-wrapper img {
+    transform: scale(1.08);
+}
+
+.album-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.album-year {
+    align-self: flex-start;
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background-color: #27272a;
+    color: #1DB954;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.album-info h3 {
+    margin: 4px 0;
+    font-size: 1.25rem;
+}
+
+.album-info p {
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.reproductor-section {
+    max-width: 760px;
+    margin: 60px auto 0;
+    padding: 30px;
+    border-radius: 16px;
+    background-color: #18181b;
+    color: #fff;
+    text-align: center;
+}
+
+.reproductor-section h3 {
+    margin-bottom: 20px;
+}
+
+.spotify-embed {
+    max-width: 700px;
+    margin: 0 auto 25px;
+}
+
+.spotify-embed iframe {
+    border: 0;
+    border-radius: 12px;
+}
+
+.audio-nativo {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.audio-nativo audio {
+    width: 100%;
+    margin-top: 10px;
 }
 
 @media (max-width: 760px) {
@@ -178,14 +366,13 @@ body {
         top: 68px;
         left: 0;
         right: 0;
-        display: flex;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
         max-height: 0;
         overflow: hidden;
-        border: 0 solid var(--color-linia);
-        background: var(--color-superficie);
+        border: 0 solid var(--color-line);
+        background: var(--color-surface);
         opacity: 0;
         transform: translateY(-8px);
         transition: max-height 350ms ease, opacity 250ms ease, transform 300ms ease, border-width 100ms ease;
@@ -194,7 +381,7 @@ body {
     .menu-navegacio a {
         min-height: 52px;
         padding: 0 18px;
-        border-top: 1px solid var(--color-linia);
+        border-top: 1px solid var(--color-line);
     }
 
     .menu-navegacio a::after {
@@ -222,6 +409,19 @@ body {
         opacity: 1;
         transform: translateY(0);
     }
+
+    .musica-container {
+        width: min(100% - 24px, 1200px);
+        padding: 24px 0;
+    }
+
+    .album-card {
+        width: min(260px, 100%);
+    }
+
+    .reproductor-section {
+        padding: 20px 12px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -230,5 +430,7 @@ body {
     *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }
