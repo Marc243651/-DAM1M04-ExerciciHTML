@@ -1,7 +1,234 @@
+:root {
+    --color-fons: #090a10;
+    --color-superficie: #151722;
+    --color-text: #f7f4ee;
+    --color-accent: #ecb866;
+    --color-accent-2: #8c5cff;
+    --color-linia: rgba(255, 255, 255, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    overflow-x: hidden;
+    background: var(--color-fons);
+    color: var(--color-text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.lloc-capcalera {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--color-linia);
+    background: rgba(9, 10, 16, 0.94);
+    backdrop-filter: blur(12px);
+}
+
+.capcalera-contenidor {
+    width: min(1120px, calc(100% - 32px));
+    min-height: 78px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.marca-logotip {
+    width: 44px;
+    height: 44px;
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2.5;
+    transition: transform 300ms ease, stroke 300ms ease;
+}
+
+.marca:hover .marca-logotip,
+.marca:focus-visible .marca-logotip {
+    stroke: var(--color-accent-2);
+    transform: rotate(-8deg) scale(1.06);
+}
+
+.menu-checkbox {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+}
+
+.menu-boto {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 11px 9px;
+    cursor: pointer;
+    border: 1px solid var(--color-linia);
+    border-radius: 8px;
+}
+
+.menu-boto span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin: 5px 0;
+    background: var(--color-text);
+    transition: transform 300ms ease, opacity 200ms ease;
+}
+
+.menu-navegacio {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.menu-navegacio a {
+    position: relative;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    color: rgba(247, 244, 238, 0.78);
+    text-decoration: none;
+    font-size: 0.96rem;
+    transition: color 220ms ease, background-color 220ms ease, transform 220ms ease;
+}
+
+.menu-navegacio a::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 5px;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transition: transform 220ms ease;
+}
+
+.menu-navegacio a:hover,
+.menu-navegacio a:focus-visible {
+    color: var(--color-text);
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+.menu-navegacio a:hover::after,
+.menu-navegacio a:focus-visible::after,
+.menu-navegacio a.actiu::after {
+    transform: scaleX(1);
+}
+
+.menu-navegacio a.actiu {
+    color: var(--color-accent);
+}
+
+.marca:focus-visible,
+.menu-navegacio a:focus-visible,
+.menu-checkbox:focus-visible + .menu-boto {
+    outline: 3px solid var(--color-accent-2);
+    outline-offset: 3px;
+}
+
 .hero img {
     width: 300px;
     max-width: 100%;
     height: auto;
     display: block;
     margin: 20px auto;
+}
+
+@media (max-width: 760px) {
+    .capcalera-contenidor {
+        position: relative;
+        width: min(100% - 24px, 1120px);
+        min-height: 68px;
+    }
+
+    .marca-logotip {
+        width: 38px;
+        height: 38px;
+    }
+
+    .marca {
+        font-size: 0.78rem;
+    }
+
+    .menu-boto {
+        display: block;
+    }
+
+    .menu-navegacio {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        border: 0 solid var(--color-linia);
+        background: var(--color-superficie);
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: max-height 350ms ease, opacity 250ms ease, transform 300ms ease, border-width 100ms ease;
+    }
+
+    .menu-navegacio a {
+        min-height: 52px;
+        padding: 0 18px;
+        border-top: 1px solid var(--color-linia);
+    }
+
+    .menu-navegacio a::after {
+        left: 18px;
+        right: auto;
+        bottom: 9px;
+        width: 28px;
+    }
+
+    .menu-checkbox:checked + .menu-boto span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-checkbox:checked + .menu-boto span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-checkbox:checked + .menu-boto span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .menu-checkbox:checked ~ .menu-navegacio {
+        max-height: 260px;
+        border-width: 1px;
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }
