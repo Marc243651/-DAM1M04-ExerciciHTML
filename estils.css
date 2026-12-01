@@ -161,12 +161,184 @@ body {
 }
 
 /* TASCA 6: PÀGINA PRINCIPAL */
+.hero {
+    position: relative;
+    width: min(1120px, calc(100% - 32px));
+    min-height: 520px;
+    margin: 32px auto 64px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 24px;
+    background: var(--color-surface);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+}
+
 .hero img {
-    width: 300px;
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin: 20px auto;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    object-position: center 28%;
+    filter: saturate(0.82) contrast(1.08);
+    animation: heroEntrada 900ms ease-out both;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(9, 10, 16, 0.92) 0%, rgba(9, 10, 16, 0.48) 52%, rgba(9, 10, 16, 0.12) 100%);
+}
+
+.hero h2,
+.hero p,
+.hero .boton {
+    position: absolute;
+    z-index: 2;
+}
+
+.hero h2 {
+    left: 48px;
+    bottom: 132px;
+    max-width: 560px;
+    font-size: clamp(2.4rem, 7vw, 5.8rem);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+    animation: textEntrada 700ms 180ms ease-out both;
+}
+
+.hero p {
+    left: 52px;
+    bottom: 92px;
+    color: rgba(247, 244, 238, 0.78);
+    font-size: 1.08rem;
+    animation: textEntrada 700ms 280ms ease-out both;
+}
+
+.hero .boton {
+    left: 52px;
+    bottom: 36px;
+}
+
+.boton {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 22px;
+    border: 2px solid var(--color-accent);
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: #111;
+    text-decoration: none;
+    font-weight: 800;
+    transition: transform 220ms ease, background-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+}
+
+.boton:hover,
+.boton:focus-visible {
+    transform: translateY(-3px) scale(1.02);
+    background: transparent;
+    color: var(--color-accent);
+    box-shadow: 0 10px 28px rgba(236, 184, 102, 0.18);
+}
+
+.boton:focus-visible {
+    outline: 3px solid var(--color-accent-2);
+    outline-offset: 4px;
+}
+
+.album,
+.novedades {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto 32px;
+    border: 1px solid var(--color-line);
+    border-radius: 20px;
+}
+
+.album {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 48px;
+    background:
+        radial-gradient(circle at 82% 20%, rgba(140, 92, 255, 0.28), transparent 28%),
+        linear-gradient(135deg, #171925, #0d0e14);
+}
+
+.album h2 {
+    margin-bottom: 8px;
+    color: var(--color-accent);
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.album h3 {
+    margin-bottom: 8px;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1;
+}
+
+.album p {
+    margin-bottom: 22px;
+    color: var(--color-text-muted);
+}
+
+.novedades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    align-items: center;
+    margin-bottom: 64px;
+    padding: 28px 32px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.novedades h2 {
+    width: 100%;
+    color: var(--color-secondary);
+    font-size: 1.25rem;
+}
+
+.novedades p {
+    flex: 1 1 300px;
+    color: rgba(247, 244, 238, 0.72);
+}
+
+footer {
+    width: 100%;
+    min-height: 72px;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 20px max(16px, calc((100% - 1120px) / 2));
+    border-top: 1px solid var(--color-line);
+    background: #07080d;
+}
+
+footer p {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    text-align: right;
+}
+
+@keyframes heroEntrada {
+    from { opacity: 0; transform: scale(1.08); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes textEntrada {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* TASCA 7: PÀGINA DE MÚSICA */
@@ -421,6 +593,51 @@ body {
 
     .reproductor-section {
         padding: 20px 12px;
+    }
+
+    .hero {
+        width: calc(100% - 24px);
+        min-height: 470px;
+        margin: 20px auto 40px;
+        align-items: flex-end;
+    }
+
+    .hero::after {
+        background: linear-gradient(0deg, rgba(9, 10, 16, 0.94) 0%, rgba(9, 10, 16, 0.48) 58%, rgba(9, 10, 16, 0.12) 100%);
+    }
+
+    .hero h2 {
+        left: 24px;
+        right: 24px;
+        bottom: 150px;
+        max-width: none;
+        font-size: clamp(2.2rem, 13vw, 3.8rem);
+    }
+
+    .hero p {
+        left: 26px;
+        right: 24px;
+        bottom: 104px;
+    }
+
+    .hero .boton {
+        left: 24px;
+        bottom: 40px;
+    }
+
+    .album,
+    .novedades {
+        width: calc(100% - 24px);
+    }
+
+    .album {
+        min-height: 280px;
+        padding: 32px 24px;
+    }
+
+    .novedades {
+        margin-bottom: 40px;
+        padding: 24px;
     }
 }
 
