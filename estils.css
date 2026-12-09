@@ -927,6 +927,208 @@ footer p {
     color: #111;
 }
 
+/* PÀGINA DE CONCERTS concerts.html */
+
+.concerts-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+.concerts-capcalera {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.concerts-etiqueta {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    opacity: 0.75;
+    margin-bottom: 0.5rem;
+}
+
+/* --- Filtres interactius amb radio + :checked (sense JS) --- */
+.filtres-concerts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.filtres-concerts input[type="radio"] {
+    display: none;
+}
+
+.filtre-boto {
+    padding: 0.6rem 1.3rem;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.filtre-boto:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Estat actiu del botó seleccionat */
+#filtre-tots:checked ~ label[for="filtre-tots"],
+#filtre-proxims:checked ~ label[for="filtre-proxims"],
+#filtre-esgotats:checked ~ label[for="filtre-esgotats"] {
+    background-color: #ffffff;
+    color: #111111;
+    border-color: #ffffff;
+    transform: scale(1.04);
+}
+
+/* --- Lògica de filtratge CSS --- */
+#filtre-proxims:checked ~ .concerts-grid .concert-card.esgotat {
+    display: none;
+}
+
+#filtre-esgotats:checked ~ .concerts-grid .concert-card.disponible {
+    display: none;
+}
+
+/* --- Distribució adaptativa de targetes --- */
+.concerts-grid {
+    width: 100%;
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1.5rem;
+}
+
+.concert-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.2rem;
+    padding: 1.5rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    animation: aparicioTargeta 0.35s ease;
+}
+
+@keyframes aparicioTargeta {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.concert-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* --- Destacat visual per a concerts esgotats --- */
+.concert-card.esgotat {
+    opacity: 0.72;
+    border-color: rgba(239, 68, 68, 0.45);
+    background: rgba(239, 68, 68, 0.06);
+}
+
+.concert-card.esgotat h3 {
+    text-decoration: line-through;
+    opacity: 0.85;
+}
+
+/* --- Data, informació i etiquetes --- */
+.concert-data {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-weight: 800;
+}
+
+.concert-data .dia {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.concert-data .mes {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+.estat-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+}
+
+.estat-disponible {
+    background-color: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    border: 1px solid rgba(74, 222, 128, 0.4);
+}
+
+.estat-esgotat {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.4);
+}
+
+.concert-info h3 {
+    margin: 0.25rem 0;
+    font-size: 1.25rem;
+}
+
+.concert-info .recinte {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    margin: 0;
+}
+
+/* --- Botons d'entrades --- */
+.btn-entrada {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    background-color: #ffffff;
+    color: #111111;
+    transition: background-color 0.25s ease, transform 0.2s ease, opacity 0.25s ease;
+}
+
+.btn-entrada:hover {
+    transform: scale(1.02);
+    opacity: 0.9;
+}
+
+.btn-entrada.btn-esgotat {
+    background-color: transparent;
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.5);
+    cursor: not-allowed;
+}
+
+.btn-entrada.btn-esgotat:hover {
+    transform: none;
+}
+
 @media (max-width: 760px) {
     .capcalera-contenidor {
         position: relative;

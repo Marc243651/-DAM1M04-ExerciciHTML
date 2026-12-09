@@ -3,7 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Principal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUSICA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="estils.css">
 </head>
 <body>
@@ -27,5 +29,144 @@
             </nav>
         </div>
     </header>
+    <main class="concerts-container">
+        <header class="concerts-capcalera">
+            <p class="concerts-etiqueta">Gira 2026 — 2027</p>
+            <h1>Pròxims Concerts</h1>
+            <p>Consulta totes les dates confirmades del <em>Por Si Mañana No Estoy Tour</em>.</p>
+        </header>
+
+        <!-- Sistema de filtres sense JavaScript (radio + :checked) -->
+        <section class="filtres-concerts" aria-label="Filtrar concerts">
+            <input type="radio" name="filtre-concert" id="filtre-tots" checked>
+            <label for="filtre-tots" class="filtre-boto">Tots els concerts (6)</label>
+
+            <input type="radio" name="filtre-concert" id="filtre-proxims">
+            <label for="filtre-proxims" class="filtre-boto">Pròxims / Disponibles</label>
+
+            <input type="radio" name="filtre-concert" id="filtre-esgotats">
+            <label for="filtre-esgotats" class="filtre-boto">Esgotats</label>
+
+            <!-- Llista / Graella adaptativa de concerts -->
+            <div class="concerts-grid">
+
+                <!-- Concert 1: Disponible -->
+                <article class="concert-card disponible">
+                    <div class="concert-data">
+                        <span class="dia">18</span>
+                        <span class="mes">GEN 2027</span>
+                    </div>
+                    <div class="concert-info">
+                        <span class="estat-badge estat-disponible">Entrades disponibles</span>
+                        <h3>San Juan, Puerto Rico</h3>
+                        <p class="recinte"><i class="fa-solid fa-location-dot"></i> Coliseo de Puerto Rico José Miguel Agrelot</p>
+                    </div>
+                    <div class="concert-accio">
+                        <a href="#entrades-sanjuan" class="btn-entrada">Comprar entrades</a>
+                    </div>
+                </article>
+
+                <!-- Concert 2: Esgotat -->
+                <article class="concert-card esgotat">
+                    <div class="concert-data">
+                        <span class="dia">25</span>
+                        <span class="mes">GEN 2027</span>
+                    </div>
+                    <div class="concert-info">
+                        <span class="estat-badge estat-esgotat">Esgotat (Sold Out)</span>
+                        <h3>Barcelona, Espanya</h3>
+                        <p class="recinte"><i class="fa-solid fa-location-dot"></i> Sant Jordi Club</p>
+                    </div>
+                    <div class="concert-accio">
+                        <a href="#llista-espera-bcn" class="btn-entrada btn-esgotat" aria-disabled="true">Entrades esgotades</a>
+                    </div>
+                </article>
+
+                <!-- Concert 3: Disponible -->
+                <article class="concert-card disponible">
+                    <div class="concert-data">
+                        <span class="dia">02</span>
+                        <span class="mes">FEB 2027</span>
+                    </div>
+                    <div class="concert-info">
+                        <span class="estat-badge estat-disponible">Últimes entrades</span>
+                        <h3>Madrid, Espanya</h3>
+                        <p class="recinte"><i class="fa-solid fa-location-dot"></i> WiZink Center</p>
+                    </div>
+                    <div class="concert-accio">
+                        <a href="#entrades-madrid" class="btn-entrada">Comprar entrades</a>
+                    </div>
+                </article>
+
+                <!-- Concert 4: Esgotat -->
+                <article class="concert-card esgotat">
+                    <div class="concert-data">
+                        <span class="dia">14</span>
+                        <span class="mes">FEB 2027</span>
+                    </div>
+                    <div class="concert-info">
+                        <span class="estat-badge estat-esgotat">Esgotat (Sold Out)</span>
+                        <h3>Miami, Estats Units</h3>
+                        <p class="recinte"><i class="fa-solid fa-location-dot"></i> Kaseya Center</p>
+                    </div>
+                    <div class="concert-accio">
+                        <a href="#llista-espera-miami" class="btn-entrada btn-esgotat" aria-disabled="true">Entrades esgotades</a>
+                    </div>
+                </article>
+
+                <!-- Concert 5: Disponible -->
+                <article class="concert-card disponible">
+                    <div class="concert-data">
+                        <span class="dia">27</span>
+                        <span class="mes">FEB 2027</span>
+                    </div>
+                    <div class="concert-info">
+                        <span class="estat-badge estat-disponible">Entrades disponibles</span>
+                        <h3>Ciutat de Mèxic, Mèxic</h3>
+                        <p class="recinte"><i class="fa-solid fa-location-dot"></i> Pepsi Center WTC</p>
+                    </div>
+                    <div class="concert-accio">
+                        <a href="#entrades-cdmx" class="btn-entrada">Consultar entrades</a>
+                    </div>
+                </article>
+
+                <!-- Concert 6: Disponible -->
+                <article class="concert-card disponible">
+                    <div class="concert-data">
+                        <span class="dia">12</span>
+                        <span class="mes">MAR 2027</span>
+                    </div>
+                    <div class="concert-info">
+                        <span class="estat-badge estat-disponible">Entrades disponibles</span>
+                        <h3>Medellín, Colòmbia</h3>
+                        <p class="recinte"><i class="fa-solid fa-location-dot"></i> Centro de Eventos La Macarena</p>
+                    </div>
+                    <div class="concert-accio">
+                        <a href="#entrades-medellin" class="btn-entrada">Comprar entrades</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                <i class="fa-brands fa-tiktok"></i>
+            </a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" aria-label="Spotify">
+                <i class="fa-brands fa-spotify"></i>
+            </a>
+        </div>
+
+        <p class="copyright">© 2026 ARTISTA</p>
+    </footer>
 </body>
 </html>
