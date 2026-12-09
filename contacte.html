@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Principal</title>
+    <title>Contacte - Omar Courtz</title>
     <link rel="stylesheet" href="estils.css">
 </head>
 <body>
@@ -27,5 +27,86 @@
             </nav>
         </div>
     </header>
+
+    <main class="contacte-container">
+        <header class="contacte-capcalera">
+            <p class="contacte-etiqueta">Ens connectem</p>
+            <h1>Contacte</h1>
+            <p>Consultes, col·laboracions o reserves: escriu-nos i respondrà l’equip d’Omar Courtz.</p>
+        </header>
+
+        <div class="contacte-grid">
+            <section class="formulari-seccio" aria-labelledby="titol-formulari">
+                <h2 id="titol-formulari">Envia’ns un missatge</h2>
+
+                <form class="formulari-contacte" action="#" method="post">
+                    <div class="camp-formulari">
+                        <label for="nom">Nom i cognoms</label>
+                        <input type="text" id="nom" name="nom" autocomplete="name" placeholder="El teu nom" required>
+                    </div>
+
+                    <div class="camp-formulari">
+                        <label for="email">Correu electrònic</label>
+                        <input type="email" id="email" name="email" autocomplete="email" placeholder="nom@exemple.com" required>
+                    </div>
+
+                    <div class="camp-formulari">
+                        <label for="assumpte">Assumpte</label>
+                        <select id="assumpte" name="assumpte" required>
+                            <option value="" selected disabled>Selecciona un assumpte</option>
+                            <option value="concert">Reserva de concert</option>
+                            <option value="col·laboracio">Col·laboració</option>
+                            <option value="premsa">Premsa i entrevistes</option>
+                            <option value="altre">Altre</option>
+                        </select>
+                    </div>
+
+                    <div class="camp-formulari">
+                        <label for="missatge">Missatge</label>
+                        <textarea id="missatge" name="missatge" rows="7" placeholder="Explica’ns en què podem ajudar-te" required></textarea>
+                    </div>
+
+                    <div class="camp-condicions">
+                        <input type="checkbox" id="privacitat" name="privacitat" required>
+                        <label for="privacitat">He llegit i accepto el tractament de les dades per gestionar aquesta consulta.</label>
+                    </div>
+
+                    <button class="boton boto-contacte" type="submit">Enviar missatge</button>
+                </form>
+            </section>
+
+            <aside class="info-contacte" aria-label="Informació de contacte">
+                <section>
+                    <h2>Informació</h2>
+                    <div class="dada-contacte">
+                        <span>Gestió i reserves</span>
+                        <a href="mailto:contacte@omarcourtz.com">contacte@omarcourtz.com</a>
+                    </div>
+                    <div class="dada-contacte">
+                        <span>Premsa</span>
+                        <a href="mailto:premsa@omarcourtz.com">premsa@omarcourtz.com</a>
+                    </div>
+                    <div class="dada-contacte">
+                        <span>Ubicació</span>
+                        <p>Carolina, Puerto Rico</p>
+                    </div>
+                </section>
+
+                <section class="xarxes-contacte">
+                    <h2>Xarxes socials</h2>
+                    <div class="xarxes-grid">
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+                        <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+                        <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer">Spotify</a>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 OMAR COURTZ</p>
+    </footer>
 </body>
 </html>
