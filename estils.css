@@ -730,6 +730,203 @@ footer p {
     font-size: 0.86rem;
 }
 
+/* TASCA 10: PÀGINA DE CONTACTE */
+.contacte-container {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 64px 0 72px;
+}
+
+.contacte-capcalera {
+    max-width: 720px;
+    margin-bottom: 36px;
+}
+
+.contacte-etiqueta {
+    color: var(--color-accent);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.contacte-capcalera h1 {
+    margin: 8px 0 12px;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+}
+
+.contacte-capcalera > p:last-child {
+    max-width: 620px;
+    color: var(--color-text-muted);
+}
+
+.contacte-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.75fr);
+    gap: 28px;
+}
+
+.formulari-seccio,
+.info-contacte {
+    border: 1px solid var(--color-line);
+    border-radius: 18px;
+    background: var(--color-surface);
+}
+
+.formulari-seccio {
+    padding: 32px;
+}
+
+.formulari-seccio h2,
+.info-contacte h2 {
+    margin-bottom: 22px;
+    font-size: 1.35rem;
+}
+
+.formulari-contacte {
+    display: grid;
+    gap: 18px;
+}
+
+.camp-formulari {
+    display: grid;
+    gap: 8px;
+}
+
+.camp-formulari label,
+.camp-condicions label {
+    color: rgba(247, 244, 238, 0.82);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.camp-formulari input,
+.camp-formulari select,
+.camp-formulari textarea {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background: #0d0e14;
+    color: var(--color-text);
+    font: inherit;
+    transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.camp-formulari input,
+.camp-formulari select {
+    height: 48px;
+    padding: 0 14px;
+}
+
+.camp-formulari textarea {
+    min-height: 150px;
+    resize: vertical;
+    padding: 12px 14px;
+}
+
+.camp-formulari input:focus,
+.camp-formulari select:focus,
+.camp-formulari textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(236, 184, 102, 0.12);
+}
+
+.camp-condicions {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    align-items: start;
+    gap: 10px;
+}
+
+.camp-condicions input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--color-accent);
+}
+
+.camp-condicions label {
+    font-weight: 400;
+}
+
+.boto-contacte {
+    width: fit-content;
+    border: 2px solid var(--color-accent);
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.info-contacte {
+    display: grid;
+    align-content: start;
+    padding: 32px;
+}
+
+.dada-contacte {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.dada-contacte:first-of-type {
+    padding-top: 0;
+}
+
+.dada-contacte span {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.dada-contacte a {
+    color: var(--color-secondary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.dada-contacte a:hover,
+.dada-contacte a:focus-visible {
+    text-decoration: underline;
+}
+
+.dada-contacte p {
+    color: var(--color-text);
+}
+
+.xarxes-contacte {
+    margin-top: 28px;
+}
+
+.xarxes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.xarxes-grid a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-line);
+    border-radius: 9px;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: background 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.xarxes-grid a:hover,
+.xarxes-grid a:focus-visible {
+    transform: translateY(-2px);
+    background: var(--color-accent);
+    color: #111;
+}
+
 @media (max-width: 760px) {
     .capcalera-contenidor {
         position: relative;
@@ -911,6 +1108,24 @@ footer p {
 
     .historia-dades div:last-child {
         border-bottom: 0;
+    }
+
+    .contacte-container {
+        width: calc(100% - 24px);
+        padding: 40px 0 48px;
+    }
+
+    .contacte-capcalera h1 {
+        font-size: clamp(2.7rem, 16vw, 4.5rem);
+    }
+
+    .contacte-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .formulari-seccio,
+    .info-contacte {
+        padding: 20px;
     }
 }
 
